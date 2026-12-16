@@ -1,0 +1,19 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-clj24:20261216",
+  "jobs": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "id": "step-7",
+          "run": "pnpm run check",
+          "timeoutSec": 900
+        }
+      ],
+      "install": [
+        "pnpm install --frozen-lockfile"
+      ]
+    }
+  ]
+}
