@@ -1,23 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  AUDIENCE_MODES,
-  CONSENT_DECISIONS,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  HIBIKI_CHARTER_GATES,
-  MUSIC_BEDS,
-  OPERATION_STATUSES,
-  STORYBOARD_SCENE_NAMES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -29,558 +23,523 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const sptStatus = defineSharedPropertyType({
-  apiName: "status",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
-});
-
-export const hibikiGovernedArtifact = defineInterface({
-  apiName: "HibikiGovernedArtifact",
-  displayName: "Hibiki Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-hibiki (Hibiki 響) objects governed under charter gates H1-H8 (ADR-2606241600), Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    status: sptStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: hibikiGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "status", mapsTo: "status" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/7: OssekaiProposal
-export const ossekaiProposal = defineObject({
+export const objOssekaiProposal = defineObject({
   apiName: "OssekaiProposal",
-  displayName: "Ossekai Proposal",
-  pluralDisplayName: "Ossekai Proposals",
-  description:
-    "Upstream ossekai 御節介 proposal carried into Hibiki R0 offline presentation planning (never a truth verdict or first-person claim).",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "finding",
+  displayName: "御節介提案",
+  pluralDisplayName: "御節介提案s",
+  description: "A root-level proposal originating from an actor's ossekai act, containing finding, rationale, action, severity, and optional aggregate/link metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
+    entityId: str(),
     finding: str(),
     why: str(),
     action: str(),
     severity: str(),
-    aggregateDefault: bool(),
+    aggregate: bool(),
     linkUrl: str(),
-    lang: str(),
-    verdict: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 2/7: PresentationPlan
-export const presentationPlan = defineObject({
+export const objPresentationPlan = defineObject({
   apiName: "PresentationPlan",
-  displayName: "Presentation Plan",
-  pluralDisplayName: "Presentation Plans",
-  description:
-    "Deterministic, charter-bounded R0 offline presentation plan derived from an OssekaiProposal (clarity + resonance, never compliance engineering).",
-  primaryKeyPropertyApiName: "presentationId",
-  titlePropertyApiName: "headline",
+  displayName: "映像計画",
+  pluralDisplayName: "映像計画s",
+  description: "A pure/offline build plan (R0) that structures the storyboard, narration script, and SFX cues for a given proposal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    presentationId: str(),
-    sourceProposalId: str(),
-    audience: str(),
-    headline: str(),
-    narrationScript: str(),
-    musicBed: str(),
-    narrator: str(),
-    blobMime: str(),
-    linkUrl: str(),
-    lang: str(),
-    sceneCount: int(),
-    consentScenePresent: bool(),
-    r0RenderGated: bool(),
-    verdict: bool(),
-    fullProposalNarration: bool(),
-    depictsPerson: bool(),
-    voiceClone: bool(),
-    engagementOptimized: bool(),
-    fakeUrgency: bool(),
-    manipulativeAudio: bool(),
-    externalGpuRender: bool(),
-    serverHeldKey: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 3/7: StoryboardScene
-export const storyboardScene = defineObject({
-  apiName: "StoryboardScene",
-  displayName: "Storyboard Scene",
-  pluralDisplayName: "Storyboard Scenes",
-  description:
-    "Deterministic storyboard scene (context -> finding -> stakes -> proposed -> consent); the final scene is always the consent/opt-out card.",
-  primaryKeyPropertyApiName: "sceneId",
-  titlePropertyApiName: "sceneName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    sceneId: str(),
-    presentationId: str(),
-    sceneOrder: int(),
-    sceneName: str(),
-    role: str(),
-    text: str(),
-    isConsentCard: bool(),
-    isFinalScene: bool(),
-    optOutLinkPresent: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 4/7: NarrationScript
-export const narrationScript = defineObject({
-  apiName: "NarrationScript",
-  displayName: "Narration Script",
-  pluralDisplayName: "Narration Scripts",
-  description:
-    "Spoken narration bounded to the proposal's <=280-char finding excerpt + proposed action with a neutral synthetic narrator (H2/H3).",
-  primaryKeyPropertyApiName: "scriptId",
-  titlePropertyApiName: "lang",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    scriptId: str(),
-    presentationId: str(),
-    lang: str(),
-    scriptText: str(),
-    charCount: int(),
-    maxChars: int(),
-    narrator: str(),
-    boundedToExcerptAndAction: bool(),
-    fullProposalNarration: bool(),
-    voiceClone: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 5/7: SfxCue
-export const sfxCue = defineObject({
-  apiName: "SfxCue",
-  displayName: "SFX Cue",
-  pluralDisplayName: "SFX Cues",
-  description:
-    "Loudness-normalized audio cue restricted to allowlisted purposes (scene-transition, emphasis, ambient-bed); manipulative audio is unrepresentable (H4/H8).",
-  primaryKeyPropertyApiName: "cueId",
-  titlePropertyApiName: "purpose",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    cueId: str(),
-    presentationId: str(),
-    purpose: str(),
-    loudnessLufs: int(),
-    atScene: str(),
-    allowlistedPurpose: bool(),
-    manipulativeAudio: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 6/7: HibikiCharterGate
-export const hibikiCharterGate = defineObject({
-  apiName: "HibikiCharterGate",
-  displayName: "Hibiki Charter Gate",
-  pluralDisplayName: "Hibiki Charter Gates",
-  description:
-    "Structural charter gate evaluation (H1-H8 from ADR-2606241600) pinned jointly by lex/presentation.edn and runtime validation under Green-Cross (ADR-2608130100) and Credential Cards (ADR-0093).",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    gateId: str(),
-    presentationId: str(),
-    actorId: str(),
-    actorGlyph: str(),
-    adrId: str(),
-    gateCode: str(),
-    ruleSummary: str(),
-    constFalseEnforced: bool(),
-    consentCardEnforced: bool(),
-    reviewedProvidersOnly: bool(),
-    passed: bool(),
-    greenCrossAdr: str(),
-    credentialCardsAdr: str(),
-    appIdentifier: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 7/7: HibikiGateReceipt
-export const hibikiGateReceipt = defineObject({
-  apiName: "HibikiGateReceipt",
-  displayName: "Hibiki Gate Receipt",
-  pluralDisplayName: "Hibiki Gate Receipts",
-  description:
-    "Auditable receipt recording H1-H8 charter compliance, consent-card verification, R0 render blocking, Green-Cross fail-closed posture, and deterministic SHA-256 hashes.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    receiptId: str(),
-    gateId: str(),
-    presentationId: str(),
+    entityId: str(),
     proposalId: str(),
-    executionPlane: str(),
-    consentDecision: str(),
-    consentCardVerified: bool(),
-    allEightGatesPassed: bool(),
-    r0RenderBlocked: bool(),
-    reviewedProvidersOnly: bool(),
-    lexiconSha256: str(),
-    sdkTreeSha256: str(),
-    sdkSha256: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    audienceMode: str(),
+    musicBed: str(),
+    operationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6 LinkTypes: proposal -> plan -> scenes / narration / sfx / charter-gates -> receipts
-export const proposalPresentationPlansLink = defineLink({
-  apiName: "proposal-presentation-plans",
+export const objStoryboardScene = defineObject({
+  apiName: "StoryboardScene",
+  displayName: "絵コンテ場面",
+  pluralDisplayName: "絵コンテ場面s",
+  description: "An individual scene within a presentation plan's storyboard, ordered sequentially with the final scene always being the consent/opt-out card.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planId: str(),
+    sceneName: str(),
+    sequenceOrder: int(),
+    isConsentCard: bool(),
+    durationMs: int(),
+    visualDescription: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNarrationScript = defineObject({
+  apiName: "NarrationScript",
+  displayName: "音声台本",
+  pluralDisplayName: "音声台本s",
+  description: "Neutral synthetic narration script associated with a presentation plan, designed for clarity and resonance without urgency manipulation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planId: str(),
+    fullText: str(),
+    voiceProfile: str(),
+    toneConstraint: str(),
+    exitVisibility: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSfxCue = defineObject({
+  apiName: "SfxCue",
+  displayName: "効果音キュー",
+  pluralDisplayName: "効果音キューs",
+  description: "An individual sound effect or BGM cue within a presentation plan, governed by ethical sound design constraints.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planId: str(),
+    cueType: str(),
+    assetRef: str(),
+    weaponized: bool(),
+    startMs: int(),
+    volumeDb: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHibikiCharterGate = defineObject({
+  apiName: "HibikiCharterGate",
+  displayName: "響憲章ゲート",
+  pluralDisplayName: "響憲章ゲートs",
+  description: "A governance gate derived from the Hibiki charter, evaluating whether a presentation plan passes ethical and clarity constraints.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    gateName: str(),
+    planId: str(),
+    passed: bool(),
+    evaluationDetail: str(),
+    evaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkProposalHasPlan = defineLink({
+  apiName: "proposalHasPlan",
   one: {
-    object: ossekaiProposal,
+    object: objOssekaiProposal,
     metadata: {
       apiName: "presentationPlans",
-      displayName: "Presentation Plan",
-      pluralDisplayName: "Presentation Plans",
+      displayName: "presentationPlans",
+      pluralDisplayName: "presentationPlans",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: presentationPlan,
+    object: objPresentationPlan,
     metadata: {
-      apiName: "sourceProposal",
-      displayName: "Ossekai Proposal",
-      pluralDisplayName: "Ossekai Proposals",
+      apiName: "originatingProposal",
+      displayName: "originatingProposal",
+      pluralDisplayName: "originatingProposal",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceProposalId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const planStoryboardScenesLink = defineLink({
-  apiName: "plan-storyboard-scenes",
+export const linkPlanContainsScene = defineLink({
+  apiName: "planContainsScene",
   one: {
-    object: presentationPlan,
+    object: objPresentationPlan,
     metadata: {
       apiName: "storyboardScenes",
-      displayName: "Storyboard Scene",
-      pluralDisplayName: "Storyboard Scenes",
+      displayName: "storyboardScenes",
+      pluralDisplayName: "storyboardScenes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: storyboardScene,
+    object: objStoryboardScene,
     metadata: {
-      apiName: "presentationPlan",
-      displayName: "Presentation Plan",
-      pluralDisplayName: "Presentation Plans",
+      apiName: "parentPlan",
+      displayName: "parentPlan",
+      pluralDisplayName: "parentPlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "presentationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const planNarrationScriptsLink = defineLink({
-  apiName: "plan-narration-scripts",
+export const linkPlanHasNarration = defineLink({
+  apiName: "planHasNarration",
   one: {
-    object: presentationPlan,
+    object: objPresentationPlan,
     metadata: {
       apiName: "narrationScripts",
-      displayName: "Narration Script",
-      pluralDisplayName: "Narration Scripts",
+      displayName: "narrationScripts",
+      pluralDisplayName: "narrationScripts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: narrationScript,
+    object: objNarrationScript,
     metadata: {
-      apiName: "presentationPlan",
-      displayName: "Presentation Plan",
-      pluralDisplayName: "Presentation Plans",
+      apiName: "parentPlan",
+      displayName: "parentPlan",
+      pluralDisplayName: "parentPlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "presentationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const planSfxCuesLink = defineLink({
-  apiName: "plan-sfx-cues",
+export const linkPlanHasSfxCue = defineLink({
+  apiName: "planHasSfxCue",
   one: {
-    object: presentationPlan,
+    object: objPresentationPlan,
     metadata: {
       apiName: "sfxCues",
-      displayName: "SFX Cue",
-      pluralDisplayName: "SFX Cues",
+      displayName: "sfxCues",
+      pluralDisplayName: "sfxCues",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: sfxCue,
+    object: objSfxCue,
     metadata: {
-      apiName: "presentationPlan",
-      displayName: "Presentation Plan",
-      pluralDisplayName: "Presentation Plans",
+      apiName: "parentPlan",
+      displayName: "parentPlan",
+      pluralDisplayName: "parentPlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "presentationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const planCharterGatesLink = defineLink({
-  apiName: "plan-charter-gates",
+export const linkPlanEvaluatedByGate = defineLink({
+  apiName: "planEvaluatedByGate",
   one: {
-    object: presentationPlan,
+    object: objPresentationPlan,
     metadata: {
       apiName: "charterGates",
-      displayName: "Hibiki Charter Gate",
-      pluralDisplayName: "Hibiki Charter Gates",
+      displayName: "charterGates",
+      pluralDisplayName: "charterGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hibikiCharterGate,
+    object: objHibikiCharterGate,
     metadata: {
-      apiName: "presentationPlan",
-      displayName: "Presentation Plan",
-      pluralDisplayName: "Presentation Plans",
+      apiName: "evaluatedPlan",
+      displayName: "evaluatedPlan",
+      pluralDisplayName: "evaluatedPlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "presentationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const gateReceiptsLink = defineLink({
-  apiName: "gate-receipts",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hibikiOssekaiPresentationToRepositoryAnchor",
   one: {
-    object: hibikiCharterGate,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "gateReceipts",
-      displayName: "Hibiki Gate Receipt",
-      pluralDisplayName: "Hibiki Gate Receipts",
+      apiName: "hibikiOssekaiPresentationGovernedRecords",
+      displayName: "hibikiOssekaiPresentationGovernedRecords",
+      pluralDisplayName: "hibikiOssekaiPresentationGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hibikiGateReceipt,
+    object: objOssekaiProposal,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Hibiki Charter Gate",
-      pluralDisplayName: "Hibiki Charter Gates",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-// 4 ActionTypes (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE)
-export const evaluateHibikiCharterGates = defineCreateObjectAction({
-  objectType: hibikiCharterGate,
-  apiName: "evaluate-hibiki-charter-gates",
-  displayName: "EvaluateHibikiCharterGates",
-  description:
-    "Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    gateId: requiredStr(),
-    presentationId: requiredStr(),
-    actorId: requiredStr(),
-    actorGlyph: requiredStr(),
-    adrId: requiredStr(),
-    gateCode: requiredChoice(HIBIKI_CHARTER_GATES),
-    ruleSummary: requiredStr(),
-    constFalseEnforced: requiredBool(),
-    consentCardEnforced: requiredBool(),
-    reviewedProvidersOnly: requiredBool(),
-    passed: requiredBool(),
-    greenCrossAdr: requiredStr(),
-    credentialCardsAdr: requiredStr(),
-    appIdentifier: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "hibikiOssekaiPresentationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hibikiOssekaiPresentationDomainItems",
+      displayName: "hibikiOssekaiPresentationDomainItems",
+      pluralDisplayName: "hibikiOssekaiPresentationDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const compilePresentationPlan = defineCreateObjectAction({
-  objectType: presentationPlan,
-  apiName: "compile-presentation-plan",
-  displayName: "CompilePresentationPlan",
-  description:
-    "Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    presentationId: requiredStr(),
-    sourceProposalId: requiredStr(),
-    audience: requiredChoice(AUDIENCE_MODES),
-    headline: requiredStr(),
-    narrationScript: requiredStr(),
-    musicBed: requiredChoice(MUSIC_BEDS),
-    narrator: requiredStr(),
-    blobMime: requiredStr(),
-    linkUrl: requiredStr(),
-    lang: requiredStr(),
-    sceneCount: requiredInt(),
-    consentScenePresent: requiredBool(),
-    r0RenderGated: requiredBool(),
-    verdict: requiredBool(),
-    fullProposalNarration: requiredBool(),
-    depictsPerson: requiredBool(),
-    voiceClone: requiredBool(),
-    engagementOptimized: requiredBool(),
-    fakeUrgency: requiredBool(),
-    manipulativeAudio: requiredBool(),
-    externalGpuRender: requiredBool(),
-    serverHeldKey: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+  toMany: {
+    object: objOssekaiProposal,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const approveConsentCard = defineCreateObjectAction({
-  objectType: storyboardScene,
+export const actionApproveConsentCard = defineCreateObjectAction({
+  objectType: objStoryboardScene,
   apiName: "approve-consent-card",
-  displayName: "ApproveConsentCard",
-  description:
-    "Approve and record the mandatory final consent/opt-out storyboard scene card for a PresentationPlan.",
-  primaryKeyOption: "userInput",
+  displayName: "承認同意カード",
+  description: "Approves the final consent/opt-out storyboard scene, verifying it meets the mandatory visibility requirement.",
+  status: "active",
   parameterConfiguration: {
-    sceneId: requiredStr(),
-    presentationId: requiredStr(),
-    sceneOrder: requiredInt(),
-    sceneName: requiredChoice(STORYBOARD_SCENE_NAMES),
-    role: requiredStr(),
-    text: requiredStr(),
-    isConsentCard: requiredBool(),
-    isFinalScene: requiredBool(),
-    optOutLinkPresent: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    planId: reqStr(),
+    sceneName: reqStr(),
+    sequenceOrder: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordHibikiGateReceipt = defineCreateObjectAction({
-  objectType: hibikiGateReceipt,
-  apiName: "record-hibiki-gate-receipt",
-  displayName: "RecordHibikiGateReceipt",
-  description:
-    "Record an auditable HibikiGateReceipt attesting H1-H8 charter compliance, consent-card presence, R0 render gating, and deterministic SHA-256 digests.",
-  primaryKeyOption: "userInput",
+export const actionCompilePresentationPlan = defineCreateObjectAction({
+  objectType: objPresentationPlan,
+  apiName: "compile-presentation-plan",
+  displayName: "映像計画コンパイル",
+  description: "Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.",
+  status: "active",
   parameterConfiguration: {
-    receiptId: requiredStr(),
-    gateId: requiredStr(),
-    presentationId: requiredStr(),
-    proposalId: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    consentDecision: requiredChoice(CONSENT_DECISIONS),
-    consentCardVerified: requiredBool(),
-    allEightGatesPassed: requiredBool(),
-    r0RenderBlocked: requiredBool(),
-    reviewedProvidersOnly: requiredBool(),
-    lexiconSha256: requiredStr(),
-    sdkTreeSha256: requiredStr(),
-    sdkSha256: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    proposalId: reqStr(),
+    audienceMode: reqStr(),
+    musicBed: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEvaluateHibikiCharterGates = defineCreateObjectAction({
+  objectType: objHibikiCharterGate,
+  apiName: "evaluate-hibiki-charter-gates",
+  displayName: "響憲章ゲート評価",
+  description: "Evaluates all charter gates against a presentation plan to determine ethical compliance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gateName: reqStr(),
+    planId: reqStr(),
+    passed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordHibikiGateReceipt = defineCreateObjectAction({
+  objectType: objNarrationScript,
+  apiName: "record-hibiki-gate-receipt",
+  displayName: "ゲート受領書記録",
+  description: "Records an immutable receipt of charter gate evaluation outcomes for auditability.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    planId: reqStr(),
+    fullText: reqStr(),
+    voiceProfile: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateOnlyAdmission = defineCreateObjectAction({
+  objectType: objPresentationPlan,
+  apiName: "validate-only-admission",
+  displayName: "検証のみ承認",
+  description: "Admits a presentation plan in VALIDATE_ONLY mode, binding the validation digest without enabling execution.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    proposalId: reqStr(),
+    audienceMode: reqStr(),
+    musicBed: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

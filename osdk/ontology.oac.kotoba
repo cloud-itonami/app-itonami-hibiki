@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hibiki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hibikiossekaipresentation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-hibiki")
+  (:iri-base "https://itonami.cloud/ns/hibiki-ossekai-presentation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :hibiki-ossekai-presentation/OssekaiProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/finding :hibiki-ossekai-presentation/why :hibiki-ossekai-presentation/action :hibiki-ossekai-presentation/severity :hibiki-ossekai-presentation/aggregate :hibiki-ossekai-presentation/linkUrl])
+    (:invariant "A proposal must contain finding, why, action, and severity; aggregate and linkUrl are optional.")
+    (:meaning "Root proposal entity originating from an actor's ossekai act"))
+
+  (class :hibiki-ossekai-presentation/PresentationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/proposalId :hibiki-ossekai-presentation/audienceMode :hibiki-ossekai-presentation/musicBed :hibiki-ossekai-presentation/operationStatus])
+    (:invariant "Execution mode must be VALIDATE_ONLY or VALIDATE_AND_EXECUTE; validation digest binds admission to execution.")
+    (:meaning "Pure/offline build plan structuring the narrated moving-image presentation"))
+
+  (class :hibiki-ossekai-presentation/StoryboardScene
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/planId :hibiki-ossekai-presentation/sceneName :hibiki-ossekai-presentation/sequenceOrder :hibiki-ossekai-presentation/isConsentCard :hibiki-ossekai-presentation/durationMs :hibiki-ossekai-presentation/visualDescription])
+    (:invariant "The last scene (highest sequenceOrder) must always be the consent/opt-out card (isConsentCard = true).")
+    (:meaning "Individual ordered scene within the storyboard"))
+
+  (class :hibiki-ossekai-presentation/NarrationScript
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/planId :hibiki-ossekai-presentation/fullText :hibiki-ossekai-presentation/voiceProfile :hibiki-ossekai-presentation/toneConstraint :hibiki-ossekai-presentation/exitVisibility])
+    (:invariant "Narration must not manufacture urgency; exitVisibility must be true to ensure opt-out is stated.")
+    (:meaning "Neutral synthetic narration text for the presentation"))
+
+  (class :hibiki-ossekai-presentation/SfxCue
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/planId :hibiki-ossekai-presentation/cueType :hibiki-ossekai-presentation/assetRef :hibiki-ossekai-presentation/weaponized :hibiki-ossekai-presentation/startMs :hibiki-ossekai-presentation/volumeDb])
+    (:invariant "weaponized must be false; no cue may optimize watch-time or weaponize sound.")
+    (:meaning "Sound effect or BGM cue within the presentation"))
+
+  (class :hibiki-ossekai-presentation/HibikiCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hibiki-ossekai-presentation/entityId)
+    (:required [:hibiki-ossekai-presentation/entityId :hibiki-ossekai-presentation/gateName :hibiki-ossekai-presentation/planId :hibiki-ossekai-presentation/passed :hibiki-ossekai-presentation/evaluationDetail :hibiki-ossekai-presentation/evaluatedAt])
+    (:invariant "All gates must pass before a gate receipt can be issued with allGatesPassed = true.")
+    (:meaning "Ethical governance gate evaluating presentation compliance"))
+
+  (relation :hibiki-ossekai-presentation/proposalHasPlan
+    (:from :hibiki-ossekai-presentation/OssekaiProposal)
+    (:to :hibiki-ossekai-presentation/PresentationPlan)
+    (:foreign-key :hibiki-ossekai-presentation/entityId))
+
+  (relation :hibiki-ossekai-presentation/planContainsScene
+    (:from :hibiki-ossekai-presentation/PresentationPlan)
+    (:to :hibiki-ossekai-presentation/StoryboardScene)
+    (:foreign-key :hibiki-ossekai-presentation/entityId))
+
+  (relation :hibiki-ossekai-presentation/planHasNarration
+    (:from :hibiki-ossekai-presentation/PresentationPlan)
+    (:to :hibiki-ossekai-presentation/NarrationScript)
+    (:foreign-key :hibiki-ossekai-presentation/entityId))
+
+  (relation :hibiki-ossekai-presentation/planHasSfxCue
+    (:from :hibiki-ossekai-presentation/PresentationPlan)
+    (:to :hibiki-ossekai-presentation/SfxCue)
+    (:foreign-key :hibiki-ossekai-presentation/entityId))
+
+  (relation :hibiki-ossekai-presentation/planEvaluatedByGate
+    (:from :hibiki-ossekai-presentation/PresentationPlan)
+    (:to :hibiki-ossekai-presentation/HibikiCharterGate)
+    (:foreign-key :hibiki-ossekai-presentation/entityId))
+
+  (cross-relation :hibiki-ossekai-presentation/hibikiOssekaiPresentationToRepositoryAnchor
+    (:from :hibiki-ossekai-presentation/OssekaiProposal)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hibiki-ossekai-presentation/repositoryAnchorId))
+
+  (cross-relation :hibiki-ossekai-presentation/hibikiOssekaiPresentationToCanonicalParent
+    (:from :hibiki-ossekai-presentation/OssekaiProposal)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hibiki-ossekai-presentation/canonicalTargetId))
+
+  (action :hibiki-ossekai-presentation/approve-consent-card
+    (:target :hibiki-ossekai-presentation/StoryboardScene)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves the final consent/opt-out storyboard scene, verifying it meets the mandatory visibility requirement."))
+
+  (action :hibiki-ossekai-presentation/compile-presentation-plan
+    (:target :hibiki-ossekai-presentation/PresentationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact."))
+
+  (action :hibiki-ossekai-presentation/evaluate-hibiki-charter-gates
+    (:target :hibiki-ossekai-presentation/HibikiCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates all charter gates against a presentation plan to determine ethical compliance."))
+
+  (action :hibiki-ossekai-presentation/record-hibiki-gate-receipt
+    (:target :hibiki-ossekai-presentation/NarrationScript)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable receipt of charter gate evaluation outcomes for auditability."))
+
+  (action :hibiki-ossekai-presentation/validate-only-admission
+    (:target :hibiki-ossekai-presentation/PresentationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Admits a presentation plan in VALIDATE_ONLY mode, binding the validation digest without enabling execution."))
+
+)

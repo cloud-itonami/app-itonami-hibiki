@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PresentationPlan } from './PresentationPlan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +20,26 @@ import type {
 export namespace OssekaiProposal {
   export type PropertyKeys =
     | 'action'
-    | 'aggregateDefault'
-    | 'dryRunVerified'
+    | 'aggregate'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'finding'
-    | 'lang'
+    | 'governanceStatus'
     | 'linkUrl'
-    | 'proposalId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severity'
-    | 'status'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verdict'
-    | 'verifiedAt'
     | 'why';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly presentationPlans: PresentationPlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -47,21 +52,33 @@ export namespace OssekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'AggregateDefault'
+     *   display name: 'Aggregate'
      */
-    readonly aggregateDefault: $PropType['boolean'] | undefined;
+    readonly aggregate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,9 +94,9 @@ export namespace OssekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'Lang'
+     *   display name: 'GovernanceStatus'
      */
-    readonly lang: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +106,15 @@ export namespace OssekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,27 +124,15 @@ export namespace OssekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -149,17 +160,17 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OssekaiProposal';
-  primaryKeyApiName: 'proposalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OssekaiProposal.ObjectSet;
     props: OssekaiProposal.Props;
     linksType: OssekaiProposal.Links;
     strictProps: OssekaiProposal.StrictProps;
-    requiredProps: 'proposalId';
+    requiredProps: 'entityId';
     apiName: 'OssekaiProposal';
-    description: 'Upstream ossekai 御節介 proposal carried into Hibiki R0 offline presentation planning (never a truth verdict or first-person claim).';
-    displayName: 'Ossekai Proposal';
+    description: "A root-level proposal originating from an actor's ossekai act, containing finding, rationale, action, severity, and optional aggregate/link metadata.";
+    displayName: '御節介提案';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -167,16 +178,18 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       presentationPlans: $ObjectMetadata.Link<PresentationPlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -188,21 +201,33 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AggregateDefault'
+       *   display name: 'Aggregate'
        */
-      aggregateDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      aggregate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +243,9 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Lang'
+       *   display name: 'GovernanceStatus'
        */
-      lang: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +255,15 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,9 +273,9 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -254,25 +285,13 @@ export interface OssekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Why'
        */
       why: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.OssekaiProposal';
     status: 'ACTIVE';
-    titleProperty: 'finding';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +301,7 @@ export const OssekaiProposal = {
   type: 'object',
   apiName: 'OssekaiProposal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OssekaiProposal',

@@ -11,53 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateHibikiCharterGates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorGlyph: {
-      displayName: 'ActorGlyph';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    actorId: {
-      displayName: 'ActorId';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    adrId: {
-      displayName: 'AdrId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    appIdentifier: {
-      displayName: 'AppIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    consentCardEnforced: {
-      displayName: 'ConsentCardEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    constFalseEnforced: {
-      displayName: 'ConstFalseEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    credentialCardsAdr: {
-      displayName: 'CredentialCardsAdr';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,28 +29,46 @@ export namespace evaluateHibikiCharterGates {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    evaluatedAt: {
+      displayName: 'EvaluatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    evaluationDetail: {
+      displayName: 'EvaluationDetail';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateCode: {
-      displayName: 'GateCode';
+    gateName: {
+      displayName: 'GateName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    greenCrossAdr: {
-      displayName: 'GreenCrossAdr';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     passed: {
@@ -95,29 +77,23 @@ export namespace evaluateHibikiCharterGates {
       nullable: false;
       type: 'boolean';
     };
-    presentationId: {
-      displayName: 'PresentationId';
+    planId: {
+      displayName: 'PlanId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewedProvidersOnly: {
-      displayName: 'ReviewedProvidersOnly';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ruleSummary: {
-      displayName: 'RuleSummary';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -125,63 +101,47 @@ export namespace evaluateHibikiCharterGates {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+   * Evaluates all charter gates against a presentation plan to determine ethical compliance.
    */
   export interface Params {
-    readonly actorGlyph: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
-
-    readonly adrId: ActionParam.PrimitiveType<'string'>;
-
-    readonly appIdentifier: ActionParam.PrimitiveType<'string'>;
-
-    readonly consentCardEnforced: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly constFalseEnforced: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly credentialCardsAdr: ActionParam.PrimitiveType<'string'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly evaluationDetail?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
+    readonly gateName: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly greenCrossAdr: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly passed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly presentationId: ActionParam.PrimitiveType<'string'>;
+    readonly planId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewedProvidersOnly: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleSummary: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+     * Evaluates all charter gates against a presentation plan to determine ethical compliance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateHibikiCharterGates.Params,
@@ -196,33 +156,33 @@ export namespace evaluateHibikiCharterGates {
 }
 
 /**
- * Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
- * @param {ActionParam.PrimitiveType<"string">} actorGlyph
- * @param {ActionParam.PrimitiveType<"string">} actorId
- * @param {ActionParam.PrimitiveType<"string">} adrId
- * @param {ActionParam.PrimitiveType<"string">} appIdentifier
- * @param {ActionParam.PrimitiveType<"boolean">} consentCardEnforced
- * @param {ActionParam.PrimitiveType<"boolean">} constFalseEnforced
- * @param {ActionParam.PrimitiveType<"string">} credentialCardsAdr
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Evaluates all charter gates against a presentation plan to determine ethical compliance.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [evaluationDetail]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateCode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} greenCrossAdr
+ * @param {ActionParam.PrimitiveType<"string">} gateName
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} passed
- * @param {ActionParam.PrimitiveType<"string">} presentationId
- * @param {ActionParam.PrimitiveType<"boolean">} reviewedProvidersOnly
- * @param {ActionParam.PrimitiveType<"string">} ruleSummary
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} planId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface evaluateHibikiCharterGates extends ActionDefinition<evaluateHibikiCharterGates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateHibikiCharterGates';
-    description: 'Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.';
-    displayName: 'EvaluateHibikiCharterGates';
+    description: 'Evaluates all charter gates against a presentation plan to determine ethical compliance.';
+    displayName: '響憲章ゲート評価';
     modifiedEntities: {
       HibikiCharterGate: {
         created: true;

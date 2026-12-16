@@ -17,46 +17,39 @@ import type {
 
 export namespace NarrationScript {
   export type PropertyKeys =
-    | 'boundedToExcerptAndAction'
-    | 'charCount'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fullProposalNarration'
-    | 'lang'
-    | 'maxChars'
-    | 'narrator'
-    | 'presentationId'
-    | 'scriptId'
-    | 'scriptText'
-    | 'status'
+    | 'exitVisibility'
+    | 'fullText'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'planId'
+    | 'repositoryAnchorId'
+    | 'toneConstraint'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt'
-    | 'voiceClone';
+    | 'voiceProfile';
 
   export interface Links {
-    readonly presentationPlan: $SingleLinkAccessor<PresentationPlan>;
+    readonly parentPlan: $SingleLinkAccessor<PresentationPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundedToExcerptAndAction'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundedToExcerptAndAction: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CharCount'
+     *   display name: 'CreatedAt'
      */
-    readonly charCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -66,57 +59,63 @@ export namespace NarrationScript {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FullProposalNarration'
+     *   display name: 'ExitVisibility'
      */
-    readonly fullProposalNarration: $PropType['boolean'] | undefined;
+    readonly exitVisibility: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Lang'
+     *   display name: 'FullText'
      */
-    readonly lang: $PropType['string'] | undefined;
+    readonly fullText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxChars'
+     *   display name: 'GovernanceStatus'
      */
-    readonly maxChars: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Narrator'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly narrator: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PresentationId'
+     *   display name: 'PlanId'
      */
-    readonly presentationId: $PropType['string'] | undefined;
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scriptId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptText'
+     *   display name: 'ToneConstraint'
      */
-    readonly scriptText: $PropType['string'] | undefined;
+    readonly toneConstraint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -126,15 +125,9 @@ export namespace NarrationScript {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'VoiceProfile'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoiceClone'
-     */
-    readonly voiceClone: $PropType['boolean'] | undefined;
+    readonly voiceProfile: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -156,17 +149,17 @@ export interface NarrationScript extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NarrationScript';
-  primaryKeyApiName: 'scriptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NarrationScript.ObjectSet;
     props: NarrationScript.Props;
     linksType: NarrationScript.Links;
     strictProps: NarrationScript.StrictProps;
-    requiredProps: 'scriptId';
+    requiredProps: 'entityId';
     apiName: 'NarrationScript';
-    description: "Spoken narration bounded to the proposal's <=280-char finding excerpt + proposed action with a neutral synthetic narrator (H2/H3).";
-    displayName: 'Narration Script';
+    description: 'Neutral synthetic narration script associated with a presentation plan, designed for clarity and resonance without urgency manipulation.';
+    displayName: '音声台本';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -174,36 +167,30 @@ export interface NarrationScript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      presentationPlan: $ObjectMetadata.Link<PresentationPlan, false>;
+      parentPlan: $ObjectMetadata.Link<PresentationPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scriptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BoundedToExcerptAndAction'
+       *   display name: 'CanonicalTargetId'
        */
-      boundedToExcerptAndAction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CharCount'
+       *   display name: 'CreatedAt'
        */
-      charCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,57 +200,63 @@ export interface NarrationScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FullProposalNarration'
+       *   display name: 'ExitVisibility'
        */
-      fullProposalNarration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      exitVisibility: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Lang'
+       *   display name: 'FullText'
        */
-      lang: $PropertyDef<'string', 'nullable', 'single'>;
+      fullText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxChars'
+       *   display name: 'GovernanceStatus'
        */
-      maxChars: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Narrator'
+       *   display name: 'OntologyVerificationState'
        */
-      narrator: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PresentationId'
+       *   display name: 'PlanId'
        */
-      presentationId: $PropertyDef<'string', 'nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scriptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptText'
+       *   display name: 'ToneConstraint'
        */
-      scriptText: $PropertyDef<'string', 'nullable', 'single'>;
+      toneConstraint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -273,19 +266,13 @@ export interface NarrationScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'VoiceProfile'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoiceClone'
-       */
-      voiceClone: $PropertyDef<'boolean', 'nullable', 'single'>;
+      voiceProfile: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.NarrationScript';
     status: 'ACTIVE';
-    titleProperty: 'lang';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -295,7 +282,7 @@ export const NarrationScript = {
   type: 'object',
   apiName: 'NarrationScript',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scriptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NarrationScript',

@@ -1,1 +1,1 @@
-export { HibikiGovernedArtifact } from './interfaces/HibikiGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';
