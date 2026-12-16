@@ -21,40 +21,26 @@ import type {
 
 export namespace PresentationPlan {
   export type PropertyKeys =
-    | 'audience'
-    | 'blobMime'
-    | 'consentScenePresent'
-    | 'depictsPerson'
-    | 'dryRunVerified'
+    | 'audienceMode'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'engagementOptimized'
+    | 'entityId'
     | 'executionMode'
-    | 'externalGpuRender'
-    | 'fakeUrgency'
-    | 'fullProposalNarration'
-    | 'headline'
-    | 'lang'
-    | 'linkUrl'
-    | 'manipulativeAudio'
+    | 'governanceStatus'
     | 'musicBed'
-    | 'narrationScript'
-    | 'narrator'
-    | 'presentationId'
-    | 'r0RenderGated'
-    | 'sceneCount'
-    | 'serverHeldKey'
-    | 'sourceProposalId'
-    | 'status'
-    | 'validationDigest'
-    | 'verdict'
-    | 'verifiedAt'
-    | 'voiceClone';
+    | 'ontologyVerificationState'
+    | 'operationStatus'
+    | 'proposalId'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly charterGates: HibikiCharterGate.ObjectSet;
     readonly narrationScripts: NarrationScript.ObjectSet;
+    readonly originatingProposal: $SingleLinkAccessor<OssekaiProposal>;
     readonly sfxCues: SfxCue.ObjectSet;
-    readonly sourceProposal: $SingleLinkAccessor<OssekaiProposal>;
     readonly storyboardScenes: StoryboardScene.ObjectSet;
   }
 
@@ -62,33 +48,21 @@ export namespace PresentationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'Audience'
+     *   display name: 'AudienceMode'
      */
-    readonly audience: $PropType['string'] | undefined;
+    readonly audienceMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlobMime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blobMime: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentScenePresent'
+     *   display name: 'CreatedAt'
      */
-    readonly consentScenePresent: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DepictsPerson'
-     */
-    readonly depictsPerson: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -98,9 +72,9 @@ export namespace PresentationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementOptimized'
+     *   display name: 'EntityId'
      */
-    readonly engagementOptimized: $PropType['boolean'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -110,45 +84,9 @@ export namespace PresentationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'ExternalGpuRender'
+     *   display name: 'GovernanceStatus'
      */
-    readonly externalGpuRender: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FakeUrgency'
-     */
-    readonly fakeUrgency: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FullProposalNarration'
-     */
-    readonly fullProposalNarration: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Headline'
-     */
-    readonly headline: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Lang'
-     */
-    readonly lang: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LinkUrl'
-     */
-    readonly linkUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ManipulativeAudio'
-     */
-    readonly manipulativeAudio: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -158,75 +96,39 @@ export namespace PresentationPlan {
     /**
      *   property status: active
      *
-     *   display name: 'NarrationScript'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly narrationScript: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Narrator'
+     *   display name: 'OperationStatus'
      */
-    readonly narrator: $PropType['string'] | undefined;
+    readonly operationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PresentationId'
+     *   display name: 'ProposalId'
      */
-    readonly presentationId: $PropType['string'];
+    readonly proposalId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'R0RenderGated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly r0RenderGated: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SceneCount'
+     *   display name: 'UpdatedAt'
      */
-    readonly sceneCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServerHeldKey'
-     */
-    readonly serverHeldKey: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceProposalId'
-     */
-    readonly sourceProposalId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoiceClone'
-     */
-    readonly voiceClone: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -248,17 +150,17 @@ export interface PresentationPlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PresentationPlan';
-  primaryKeyApiName: 'presentationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PresentationPlan.ObjectSet;
     props: PresentationPlan.Props;
     linksType: PresentationPlan.Links;
     strictProps: PresentationPlan.StrictProps;
-    requiredProps: 'presentationId';
+    requiredProps: 'entityId';
     apiName: 'PresentationPlan';
-    description: 'Deterministic, charter-bounded R0 offline presentation plan derived from an OssekaiProposal (clarity + resonance, never compliance engineering).';
-    displayName: 'Presentation Plan';
+    description: 'A pure/offline build plan (R0) that structures the storyboard, narration script, and SFX cues for a given proposal.';
+    displayName: '映像計画';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -266,52 +168,40 @@ export interface PresentationPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       charterGates: $ObjectMetadata.Link<HibikiCharterGate, true>;
       narrationScripts: $ObjectMetadata.Link<NarrationScript, true>;
+      originatingProposal: $ObjectMetadata.Link<OssekaiProposal, false>;
       sfxCues: $ObjectMetadata.Link<SfxCue, true>;
-      sourceProposal: $ObjectMetadata.Link<OssekaiProposal, false>;
       storyboardScenes: $ObjectMetadata.Link<StoryboardScene, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'presentationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Audience'
+       *   display name: 'AudienceMode'
        */
-      audience: $PropertyDef<'string', 'nullable', 'single'>;
+      audienceMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlobMime'
+       *   display name: 'CanonicalTargetId'
        */
-      blobMime: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentScenePresent'
+       *   display name: 'CreatedAt'
        */
-      consentScenePresent: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DepictsPerson'
-       */
-      depictsPerson: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -321,9 +211,9 @@ export interface PresentationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementOptimized'
+       *   display name: 'EntityId'
        */
-      engagementOptimized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -333,45 +223,9 @@ export interface PresentationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExternalGpuRender'
+       *   display name: 'GovernanceStatus'
        */
-      externalGpuRender: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FakeUrgency'
-       */
-      fakeUrgency: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FullProposalNarration'
-       */
-      fullProposalNarration: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Headline'
-       */
-      headline: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Lang'
-       */
-      lang: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LinkUrl'
-       */
-      linkUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ManipulativeAudio'
-       */
-      manipulativeAudio: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -381,79 +235,43 @@ export interface PresentationPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NarrationScript'
+       *   display name: 'OntologyVerificationState'
        */
-      narrationScript: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Narrator'
+       *   display name: 'OperationStatus'
        */
-      narrator: $PropertyDef<'string', 'nullable', 'single'>;
+      operationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PresentationId'
+       *   display name: 'ProposalId'
        */
-      presentationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'R0RenderGated'
+       *   display name: 'RepositoryAnchorId'
        */
-      r0RenderGated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SceneCount'
+       *   display name: 'UpdatedAt'
        */
-      sceneCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServerHeldKey'
-       */
-      serverHeldKey: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceProposalId'
-       */
-      sourceProposalId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoiceClone'
-       */
-      voiceClone: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.PresentationPlan';
     status: 'ACTIVE';
-    titleProperty: 'headline';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -463,7 +281,7 @@ export const PresentationPlan = {
   type: 'object',
   apiName: 'PresentationPlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'presentationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PresentationPlan',

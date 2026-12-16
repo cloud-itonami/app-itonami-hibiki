@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PresentationPlan } from './PresentationPlan.js';
-import type { HibikiGateReceipt } from './HibikiGateReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,81 +17,39 @@ import type {
 
 export namespace HibikiCharterGate {
   export type PropertyKeys =
-    | 'actorGlyph'
-    | 'actorId'
-    | 'adrId'
-    | 'appIdentifier'
-    | 'consentCardEnforced'
-    | 'constFalseEnforced'
-    | 'credentialCardsAdr'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'evaluatedAt'
+    | 'evaluationDetail'
     | 'executionMode'
-    | 'gateCode'
-    | 'gateId'
-    | 'greenCrossAdr'
+    | 'gateName'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'passed'
-    | 'presentationId'
-    | 'reviewedProvidersOnly'
-    | 'ruleSummary'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'planId'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly gateReceipts: HibikiGateReceipt.ObjectSet;
-    readonly presentationPlan: $SingleLinkAccessor<PresentationPlan>;
+    readonly evaluatedPlan: $SingleLinkAccessor<PresentationPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorGlyph'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorGlyph: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CreatedAt'
      */
-    readonly actorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdrId'
-     */
-    readonly adrId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AppIdentifier'
-     */
-    readonly appIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentCardEnforced'
-     */
-    readonly consentCardEnforced: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConstFalseEnforced'
-     */
-    readonly constFalseEnforced: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CredentialCardsAdr'
-     */
-    readonly credentialCardsAdr: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -102,27 +59,45 @@ export namespace HibikiCharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluatedAt'
+     */
+    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EvaluationDetail'
+     */
+    readonly evaluationDetail: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateCode'
+     *   display name: 'GateName'
      */
-    readonly gateCode: $PropType['string'] | undefined;
+    readonly gateName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly gateId: $PropType['string'];
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GreenCrossAdr'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly greenCrossAdr: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,39 +107,27 @@ export namespace HibikiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'PresentationId'
+     *   display name: 'PlanId'
      */
-    readonly presentationId: $PropType['string'] | undefined;
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedProvidersOnly'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewedProvidersOnly: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleSummary'
+     *   display name: 'UpdatedAt'
      */
-    readonly ruleSummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -186,17 +149,17 @@ export interface HibikiCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HibikiCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HibikiCharterGate.ObjectSet;
     props: HibikiCharterGate.Props;
     linksType: HibikiCharterGate.Links;
     strictProps: HibikiCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'HibikiCharterGate';
-    description: 'Structural charter gate evaluation (H1-H8 from ADR-2606241600) pinned jointly by lex/presentation.edn and runtime validation under Green-Cross (ADR-2608130100) and Credential Cards (ADR-0093).';
-    displayName: 'Hibiki Charter Gate';
+    description: 'A governance gate derived from the Hibiki charter, evaluating whether a presentation plan passes ethical and clarity constraints.';
+    displayName: '響憲章ゲート';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -204,67 +167,30 @@ export interface HibikiCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateReceipts: $ObjectMetadata.Link<HibikiGateReceipt, true>;
-      presentationPlan: $ObjectMetadata.Link<PresentationPlan, false>;
+      evaluatedPlan: $ObjectMetadata.Link<PresentationPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorGlyph'
+       *   display name: 'CanonicalTargetId'
        */
-      actorGlyph: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CreatedAt'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdrId'
-       */
-      adrId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AppIdentifier'
-       */
-      appIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentCardEnforced'
-       */
-      consentCardEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConstFalseEnforced'
-       */
-      constFalseEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CredentialCardsAdr'
-       */
-      credentialCardsAdr: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -274,27 +200,45 @@ export interface HibikiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluatedAt'
+       */
+      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EvaluationDetail'
+       */
+      evaluationDetail: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateCode'
+       *   display name: 'GateName'
        */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
+      gateName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GovernanceStatus'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GreenCrossAdr'
+       *   display name: 'OntologyVerificationState'
        */
-      greenCrossAdr: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -304,43 +248,31 @@ export interface HibikiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PresentationId'
+       *   display name: 'PlanId'
        */
-      presentationId: $PropertyDef<'string', 'nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedProvidersOnly'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewedProvidersOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleSummary'
+       *   display name: 'UpdatedAt'
        */
-      ruleSummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.HibikiCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -350,7 +282,7 @@ export const HibikiCharterGate = {
   type: 'object',
   apiName: 'HibikiCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HibikiCharterGate',

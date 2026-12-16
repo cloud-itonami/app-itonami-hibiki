@@ -2,8 +2,8 @@
   "actionTypes": {
     "approve-consent-card": {
       "apiName": "approve-consent-card",
-      "description": "Approve and record the mandatory final consent/opt-out storyboard scene card for a PresentationPlan.",
-      "displayName": "ApproveConsentCard",
+      "description": "Approves the final consent/opt-out storyboard scene, verifying it meets the mandatory visibility requirement.",
+      "displayName": "承認同意カード",
       "operations": [
         {
           "objectTypeApiName": "StoryboardScene",
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "dryRunVerified": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DryRunVerified",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationMs",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -48,6 +75,41 @@
                   {
                     "displayName": "VALIDATE_AND_EXECUTE",
                     "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -62,52 +124,34 @@
           },
           "description": "",
           "displayName": "IsConsentCard",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "isFinalScene": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFinalScene",
-          "required": true,
-          "typeClasses": []
-        },
-        "optOutLinkPresent": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "OptOutLinkPresent",
-          "required": true,
-          "typeClasses": []
-        },
-        "presentationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PresentationId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "role": {
+        "planId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Role",
+          "displayName": "PlanId",
           "required": true,
           "typeClasses": []
         },
-        "sceneId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SceneId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sceneName": {
@@ -117,97 +161,24 @@
           "description": "",
           "displayName": "SceneName",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "context",
-                    "value": "context"
-                  },
-                  {
-                    "displayName": "finding",
-                    "value": "finding"
-                  },
-                  {
-                    "displayName": "stakes",
-                    "value": "stakes"
-                  },
-                  {
-                    "displayName": "proposed",
-                    "value": "proposed"
-                  },
-                  {
-                    "displayName": "consent",
-                    "value": "consent"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "sceneOrder": {
+        "sequenceOrder": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SceneOrder",
+          "displayName": "SequenceOrder",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "updatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
-                  },
-                  {
-                    "displayName": "compiled",
-                    "value": "compiled"
-                  },
-                  {
-                    "displayName": "approved",
-                    "value": "approved"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "text": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Text",
-          "required": true,
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -219,13 +190,13 @@
           "required": true,
           "typeClasses": []
         },
-        "verifiedAt": {
+        "visualDescription": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
+          "displayName": "VisualDescription",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -234,8 +205,8 @@
     },
     "compile-presentation-plan": {
       "apiName": "compile-presentation-plan",
-      "description": "Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.",
-      "displayName": "CompilePresentationPlan",
+      "description": "Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.",
+      "displayName": "映像計画コンパイル",
       "operations": [
         {
           "objectTypeApiName": "PresentationPlan",
@@ -243,66 +214,30 @@
         }
       ],
       "parameters": {
-        "audience": {
+        "audienceMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Audience",
+          "displayName": "AudienceMode",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "aggregate",
-                    "value": "aggregate"
-                  },
-                  {
-                    "displayName": "targeted",
-                    "value": "targeted"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "blobMime": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlobMime",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "consentScenePresent": {
+        "createdAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ConsentScenePresent",
-          "required": true,
-          "typeClasses": []
-        },
-        "depictsPerson": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DepictsPerson",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -315,12 +250,12 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementOptimized": {
+        "entityId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EngagementOptimized",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -351,68 +286,40 @@
             }
           }
         },
-        "externalGpuRender": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ExternalGpuRender",
-          "required": true,
-          "typeClasses": []
-        },
-        "fakeUrgency": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "FakeUrgency",
-          "required": true,
-          "typeClasses": []
-        },
-        "fullProposalNarration": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "FullProposalNarration",
-          "required": true,
-          "typeClasses": []
-        },
-        "headline": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Headline",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "typeClasses": []
-        },
-        "lang": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Lang",
-          "required": true,
-          "typeClasses": []
-        },
-        "linkUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LinkUrl",
-          "required": true,
-          "typeClasses": []
-        },
-        "manipulativeAudio": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ManipulativeAudio",
-          "required": true,
-          "typeClasses": []
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "musicBed": {
           "dataType": {
@@ -421,626 +328,24 @@
           "description": "",
           "displayName": "MusicBed",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "calm",
-                    "value": "calm"
-                  },
-                  {
-                    "displayName": "neutral",
-                    "value": "neutral"
-                  },
-                  {
-                    "displayName": "hopeful-sober",
-                    "value": "hopeful-sober"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "narrationScript": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NarrationScript",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "narrator": {
+        "operationStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Narrator",
-          "required": true,
-          "typeClasses": []
-        },
-        "presentationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PresentationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "r0RenderGated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "R0RenderGated",
-          "required": true,
-          "typeClasses": []
-        },
-        "sceneCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SceneCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "serverHeldKey": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ServerHeldKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceProposalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceProposalId",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
-                  },
-                  {
-                    "displayName": "compiled",
-                    "value": "compiled"
-                  },
-                  {
-                    "displayName": "approved",
-                    "value": "approved"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "voiceClone": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "VoiceClone",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.compile-presentation-plan",
-      "status": "ACTIVE"
-    },
-    "evaluate-hibiki-charter-gates": {
-      "apiName": "evaluate-hibiki-charter-gates",
-      "description": "Evaluate and record a HibikiCharterGate enforcing H1-H8 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
-      "displayName": "EvaluateHibikiCharterGates",
-      "operations": [
-        {
-          "objectTypeApiName": "HibikiCharterGate",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "actorGlyph": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorGlyph",
-          "required": true,
-          "typeClasses": []
-        },
-        "actorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "adrId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdrId",
-          "required": true,
-          "typeClasses": []
-        },
-        "appIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AppIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentCardEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConsentCardEnforced",
-          "required": true,
-          "typeClasses": []
-        },
-        "constFalseEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConstFalseEnforced",
-          "required": true,
-          "typeClasses": []
-        },
-        "credentialCardsAdr": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CredentialCardsAdr",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "H1",
-                    "value": "H1"
-                  },
-                  {
-                    "displayName": "H2",
-                    "value": "H2"
-                  },
-                  {
-                    "displayName": "H3",
-                    "value": "H3"
-                  },
-                  {
-                    "displayName": "H4",
-                    "value": "H4"
-                  },
-                  {
-                    "displayName": "H5",
-                    "value": "H5"
-                  },
-                  {
-                    "displayName": "H6",
-                    "value": "H6"
-                  },
-                  {
-                    "displayName": "H7",
-                    "value": "H7"
-                  },
-                  {
-                    "displayName": "H8",
-                    "value": "H8"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "greenCrossAdr": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GreenCrossAdr",
-          "required": true,
-          "typeClasses": []
-        },
-        "passed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Passed",
-          "required": true,
-          "typeClasses": []
-        },
-        "presentationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PresentationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewedProvidersOnly": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ReviewedProvidersOnly",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleSummary": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleSummary",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
-                  },
-                  {
-                    "displayName": "compiled",
-                    "value": "compiled"
-                  },
-                  {
-                    "displayName": "approved",
-                    "value": "approved"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.evaluate-hibiki-charter-gates",
-      "status": "ACTIVE"
-    },
-    "record-hibiki-gate-receipt": {
-      "apiName": "record-hibiki-gate-receipt",
-      "description": "Record an auditable HibikiGateReceipt attesting H1-H8 charter compliance, consent-card presence, R0 render gating, and deterministic SHA-256 digests.",
-      "displayName": "RecordHibikiGateReceipt",
-      "operations": [
-        {
-          "objectTypeApiName": "HibikiGateReceipt",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "allEightGatesPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AllEightGatesPassed",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentCardVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConsentCardVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentDecision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConsentDecision",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "opt-in",
-                    "value": "opt-in"
-                  },
-                  {
-                    "displayName": "opt-out",
-                    "value": "opt-out"
-                  },
-                  {
-                    "displayName": "deferred",
-                    "value": "deferred"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "executionPlane": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "local-node24",
-                    "value": "local-node24"
-                  },
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "github-ci",
-                    "value": "github-ci"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "lexiconSha256": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LexiconSha256",
-          "required": true,
-          "typeClasses": []
-        },
-        "presentationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PresentationId",
-          "required": true,
+          "displayName": "OperationStatus",
+          "required": false,
           "typeClasses": []
         },
         "proposalId": {
@@ -1052,57 +357,108 @@
           "required": true,
           "typeClasses": []
         },
-        "r0RenderBlocked": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.compile-presentation-plan",
+      "status": "ACTIVE"
+    },
+    "evaluate-hibiki-charter-gates": {
+      "apiName": "evaluate-hibiki-charter-gates",
+      "description": "Evaluates all charter gates against a presentation plan to determine ethical compliance.",
+      "displayName": "響憲章ゲート評価",
+      "operations": [
+        {
+          "objectTypeApiName": "HibikiCharterGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "R0RenderBlocked",
+          "displayName": "EgressPermitted",
           "required": true,
           "typeClasses": []
         },
-        "receiptId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReceiptId",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
-        "reviewedProvidersOnly": {
+        "evaluatedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewedProvidersOnly",
-          "required": true,
+          "displayName": "EvaluatedAt",
+          "required": false,
           "typeClasses": []
         },
-        "sdkSha256": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SdkSha256",
-          "required": true,
-          "typeClasses": []
-        },
-        "sdkTreeSha256": {
+        "evaluationDetail": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SdkTreeSha256",
-          "required": true,
+          "displayName": "EvaluationDetail",
+          "required": false,
           "typeClasses": []
         },
-        "status": {
+        "executionMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -1110,20 +466,48 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "verified",
-                    "value": "verified"
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
                   },
                   {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateName",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "compiled",
-                    "value": "compiled"
-                  },
-                  {
-                    "displayName": "approved",
-                    "value": "approved"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
                     "displayName": "recorded",
@@ -1140,6 +524,236 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Passed",
+          "required": true,
+          "typeClasses": []
+        },
+        "planId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-hibiki-charter-gates",
+      "status": "ACTIVE"
+    },
+    "record-hibiki-gate-receipt": {
+      "apiName": "record-hibiki-gate-receipt",
+      "description": "Records an immutable receipt of charter gate evaluation outcomes for auditability.",
+      "displayName": "ゲート受領書記録",
+      "operations": [
+        {
+          "objectTypeApiName": "NarrationScript",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "exitVisibility": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ExitVisibility",
+          "required": false,
+          "typeClasses": []
+        },
+        "fullText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FullText",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toneConstraint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToneConstraint",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "validationDigest": {
           "dataType": {
             "type": "string"
@@ -1149,133 +763,310 @@
           "required": true,
           "typeClasses": []
         },
-        "verifiedAt": {
+        "voiceProfile": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "VerifiedAt",
+          "displayName": "VoiceProfile",
           "required": true,
           "typeClasses": []
         }
       },
       "rid": "ri.action.record-hibiki-gate-receipt",
       "status": "ACTIVE"
+    },
+    "validate-only-admission": {
+      "apiName": "validate-only-admission",
+      "description": "Admits a presentation plan in VALIDATE_ONLY mode, binding the validation digest without enabling execution.",
+      "displayName": "検証のみ承認",
+      "operations": [
+        {
+          "objectTypeApiName": "PresentationPlan",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "audienceMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AudienceMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "musicBed": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MusicBed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-only-admission",
+      "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "HibikiGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "status": {
-          "apiName": "status",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.status",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "HibikiGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-hibiki (Hibiki 響) objects governed under charter gates H1-H8 (ADR-2606241600), Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Hibiki Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "status": {
-          "apiName": "status",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.status",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HibikiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.HibikiGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HibikiCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1284,20 +1075,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "presentationPlan",
+          "apiName": "evaluatedPlan",
           "cardinality": "ONE",
-          "displayName": "Presentation Plan",
-          "foreignKeyPropertyApiName": "presentationId",
-          "linkTypeRid": "ri.PresentationPlan.plan-charter-gates.HibikiCharterGate",
+          "displayName": "evaluatedPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PresentationPlan.plan-evaluated-by-gate.HibikiCharterGate",
           "objectTypeApiName": "PresentationPlan",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gateReceipts",
-          "cardinality": "MANY",
-          "displayName": "Hibiki Gate Receipt",
-          "linkTypeRid": "ri.HibikiCharterGate.gate-receipts.HibikiGateReceipt",
-          "objectTypeApiName": "HibikiGateReceipt",
           "status": "ACTIVE"
         }
       ],
@@ -1305,106 +1088,34 @@
         "aliases": [],
         "apiName": "HibikiCharterGate",
         "datasources": [],
-        "description": "Structural charter gate evaluation (H1-H8 from ADR-2606241600) pinned jointly by lex/presentation.edn and runtime validation under Green-Cross (ADR-2608130100) and Credential Cards (ADR-0093).",
-        "displayName": "Hibiki Charter Gate",
+        "description": "A governance gate derived from the Hibiki charter, evaluating whether a presentation plan passes ethical and clarity constraints.",
+        "displayName": "響憲章ゲート",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorGlyph": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorGlyph",
-            "rid": "ri.HibikiCharterGate.actorGlyph",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HibikiCharterGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "actorId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ActorId",
-            "rid": "ri.HibikiCharterGate.actorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "adrId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AdrId",
-            "rid": "ri.HibikiCharterGate.adrId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "appIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AppIdentifier",
-            "rid": "ri.HibikiCharterGate.appIdentifier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentCardEnforced": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ConsentCardEnforced",
-            "rid": "ri.HibikiCharterGate.consentCardEnforced",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "constFalseEnforced": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ConstFalseEnforced",
-            "rid": "ri.HibikiCharterGate.constFalseEnforced",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "credentialCardsAdr": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CredentialCardsAdr",
-            "rid": "ri.HibikiCharterGate.credentialCardsAdr",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.HibikiCharterGate.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.HibikiCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1423,6 +1134,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HibikiCharterGate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.HibikiCharterGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluationDetail": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvaluationDetail",
+            "rid": "ri.HibikiCharterGate.evaluationDetail",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1435,36 +1182,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateCode": {
+          "gateName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateCode",
-            "rid": "ri.HibikiCharterGate.gateCode",
+            "displayName": "GateName",
+            "rid": "ri.HibikiCharterGate.gateName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateId",
-            "rid": "ri.HibikiCharterGate.gateId",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HibikiCharterGate.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "greenCrossAdr": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GreenCrossAdr",
-            "rid": "ri.HibikiCharterGate.greenCrossAdr",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HibikiCharterGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1483,48 +1230,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "presentationId": {
+          "planId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PresentationId",
-            "rid": "ri.HibikiCharterGate.presentationId",
+            "displayName": "PlanId",
+            "rid": "ri.HibikiCharterGate.planId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedProvidersOnly": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ReviewedProvidersOnly",
-            "rid": "ri.HibikiCharterGate.reviewedProvidersOnly",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HibikiCharterGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleSummary": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "RuleSummary",
-            "rid": "ri.HibikiCharterGate.ruleSummary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.HibikiCharterGate.status",
+            "displayName": "UpdatedAt",
+            "rid": "ri.HibikiCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1542,300 +1277,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.HibikiCharterGate.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HibikiCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "HibikiGateReceipt": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "charterGate",
-          "cardinality": "ONE",
-          "displayName": "Hibiki Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.HibikiCharterGate.gate-receipts.HibikiGateReceipt",
-          "objectTypeApiName": "HibikiCharterGate",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "HibikiGateReceipt",
-        "datasources": [],
-        "description": "Auditable receipt recording H1-H8 charter compliance, consent-card verification, R0 render blocking, Green-Cross fail-closed posture, and deterministic SHA-256 hashes.",
-        "displayName": "Hibiki Gate Receipt",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "receiptId",
-        "properties": {
-          "allEightGatesPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AllEightGatesPassed",
-            "rid": "ri.HibikiGateReceipt.allEightGatesPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentCardVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ConsentCardVerified",
-            "rid": "ri.HibikiGateReceipt.consentCardVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentDecision": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConsentDecision",
-            "rid": "ri.HibikiGateReceipt.consentDecision",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.HibikiGateReceipt.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.HibikiGateReceipt.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.HibikiGateReceipt.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.HibikiGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.HibikiGateReceipt.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lexiconSha256": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LexiconSha256",
-            "rid": "ri.HibikiGateReceipt.lexiconSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "presentationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PresentationId",
-            "rid": "ri.HibikiGateReceipt.presentationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProposalId",
-            "rid": "ri.HibikiGateReceipt.proposalId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "r0RenderBlocked": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "R0RenderBlocked",
-            "rid": "ri.HibikiGateReceipt.r0RenderBlocked",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receiptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptId",
-            "rid": "ri.HibikiGateReceipt.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewedProvidersOnly": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ReviewedProvidersOnly",
-            "rid": "ri.HibikiGateReceipt.reviewedProvidersOnly",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sdkSha256": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SdkSha256",
-            "rid": "ri.HibikiGateReceipt.sdkSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sdkTreeSha256": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SdkTreeSha256",
-            "rid": "ri.HibikiGateReceipt.sdkTreeSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.HibikiGateReceipt.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.HibikiGateReceipt.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.HibikiGateReceipt.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.HibikiGateReceipt",
-        "status": "ACTIVE",
-        "titleProperty": "gateId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "NarrationScript": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1844,11 +1297,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "presentationPlan",
+          "apiName": "parentPlan",
           "cardinality": "ONE",
-          "displayName": "Presentation Plan",
-          "foreignKeyPropertyApiName": "presentationId",
-          "linkTypeRid": "ri.PresentationPlan.plan-narration-scripts.NarrationScript",
+          "displayName": "parentPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PresentationPlan.plan-has-narration.NarrationScript",
           "objectTypeApiName": "PresentationPlan",
           "status": "ACTIVE"
         }
@@ -1857,46 +1310,34 @@
         "aliases": [],
         "apiName": "NarrationScript",
         "datasources": [],
-        "description": "Spoken narration bounded to the proposal's <=280-char finding excerpt + proposed action with a neutral synthetic narrator (H2/H3).",
-        "displayName": "Narration Script",
+        "description": "Neutral synthetic narration script associated with a presentation plan, designed for clarity and resonance without urgency manipulation.",
+        "displayName": "音声台本",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "scriptId",
+        "primaryKey": "entityId",
         "properties": {
-          "boundedToExcerptAndAction": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "BoundedToExcerptAndAction",
-            "rid": "ri.NarrationScript.boundedToExcerptAndAction",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NarrationScript.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "charCount": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "CharCount",
-            "rid": "ri.NarrationScript.charCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.NarrationScript.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.NarrationScript.createdAt",
             "status": {
               "type": "active"
             },
@@ -1915,6 +1356,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.NarrationScript.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1927,96 +1380,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fullProposalNarration": {
+          "exitVisibility": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "FullProposalNarration",
-            "rid": "ri.NarrationScript.fullProposalNarration",
+            "displayName": "ExitVisibility",
+            "rid": "ri.NarrationScript.exitVisibility",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lang": {
+          "fullText": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Lang",
-            "rid": "ri.NarrationScript.lang",
+            "displayName": "FullText",
+            "rid": "ri.NarrationScript.fullText",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxChars": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MaxChars",
-            "rid": "ri.NarrationScript.maxChars",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "narrator": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Narrator",
-            "rid": "ri.NarrationScript.narrator",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.NarrationScript.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "presentationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PresentationId",
-            "rid": "ri.NarrationScript.presentationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NarrationScript.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptId": {
+          "planId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptId",
-            "rid": "ri.NarrationScript.scriptId",
+            "displayName": "PlanId",
+            "rid": "ri.NarrationScript.planId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptText": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptText",
-            "rid": "ri.NarrationScript.scriptText",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NarrationScript.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "toneConstraint": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.NarrationScript.status",
+            "displayName": "ToneConstraint",
+            "rid": "ri.NarrationScript.toneConstraint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.NarrationScript.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2035,24 +1488,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedAt": {
+          "voiceProfile": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.NarrationScript.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "voiceClone": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "VoiceClone",
-            "rid": "ri.NarrationScript.voiceClone",
+            "displayName": "VoiceProfile",
+            "rid": "ri.NarrationScript.voiceProfile",
             "status": {
               "type": "active"
             },
@@ -2062,14 +1503,14 @@
         },
         "rid": "ri.NarrationScript",
         "status": "ACTIVE",
-        "titleProperty": "lang"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OssekaiProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2080,9 +1521,27 @@
         {
           "apiName": "presentationPlans",
           "cardinality": "MANY",
-          "displayName": "Presentation Plan",
-          "linkTypeRid": "ri.OssekaiProposal.proposal-presentation-plans.PresentationPlan",
+          "displayName": "presentationPlans",
+          "linkTypeRid": "ri.OssekaiProposal.proposal-has-plan.PresentationPlan",
           "objectTypeApiName": "PresentationPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hibiki-ossekai-presentation-to-repository-anchor.OssekaiProposal",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hibiki-ossekai-presentation-to-canonical-parent.OssekaiProposal",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2090,15 +1549,15 @@
         "aliases": [],
         "apiName": "OssekaiProposal",
         "datasources": [],
-        "description": "Upstream ossekai 御節介 proposal carried into Hibiki R0 offline presentation planning (never a truth verdict or first-person claim).",
-        "displayName": "Ossekai Proposal",
+        "description": "A root-level proposal originating from an actor's ossekai act, containing finding, rationale, action, severity, and optional aggregate/link metadata.",
+        "displayName": "御節介提案",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "entityId",
         "properties": {
           "action": {
             "dataType": {
@@ -2112,24 +1571,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "aggregateDefault": {
+          "aggregate": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "AggregateDefault",
-            "rid": "ri.OssekaiProposal.aggregateDefault",
+            "displayName": "Aggregate",
+            "rid": "ri.OssekaiProposal.aggregate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunVerified": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DryRunVerified",
-            "rid": "ri.OssekaiProposal.dryRunVerified",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OssekaiProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.OssekaiProposal.createdAt",
             "status": {
               "type": "active"
             },
@@ -2142,6 +1613,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.OssekaiProposal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.OssekaiProposal.entityId",
             "status": {
               "type": "active"
             },
@@ -2172,12 +1655,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lang": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Lang",
-            "rid": "ri.OssekaiProposal.lang",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.OssekaiProposal.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2196,12 +1679,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.OssekaiProposal.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OssekaiProposal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OssekaiProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2220,12 +1715,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.OssekaiProposal.status",
+            "displayName": "UpdatedAt",
+            "rid": "ri.OssekaiProposal.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2238,30 +1733,6 @@
             },
             "displayName": "ValidationDigest",
             "rid": "ri.OssekaiProposal.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.OssekaiProposal.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.OssekaiProposal.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -2283,14 +1754,14 @@
         },
         "rid": "ri.OssekaiProposal",
         "status": "ACTIVE",
-        "titleProperty": "finding"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PresentationPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2299,43 +1770,43 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProposal",
+          "apiName": "originatingProposal",
           "cardinality": "ONE",
-          "displayName": "Ossekai Proposal",
-          "foreignKeyPropertyApiName": "sourceProposalId",
-          "linkTypeRid": "ri.OssekaiProposal.proposal-presentation-plans.PresentationPlan",
+          "displayName": "originatingProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OssekaiProposal.proposal-has-plan.PresentationPlan",
           "objectTypeApiName": "OssekaiProposal",
           "status": "ACTIVE"
         },
         {
           "apiName": "storyboardScenes",
           "cardinality": "MANY",
-          "displayName": "Storyboard Scene",
-          "linkTypeRid": "ri.PresentationPlan.plan-storyboard-scenes.StoryboardScene",
+          "displayName": "storyboardScenes",
+          "linkTypeRid": "ri.PresentationPlan.plan-contains-scene.StoryboardScene",
           "objectTypeApiName": "StoryboardScene",
           "status": "ACTIVE"
         },
         {
           "apiName": "narrationScripts",
           "cardinality": "MANY",
-          "displayName": "Narration Script",
-          "linkTypeRid": "ri.PresentationPlan.plan-narration-scripts.NarrationScript",
+          "displayName": "narrationScripts",
+          "linkTypeRid": "ri.PresentationPlan.plan-has-narration.NarrationScript",
           "objectTypeApiName": "NarrationScript",
           "status": "ACTIVE"
         },
         {
           "apiName": "sfxCues",
           "cardinality": "MANY",
-          "displayName": "SFX Cue",
-          "linkTypeRid": "ri.PresentationPlan.plan-sfx-cues.SfxCue",
+          "displayName": "sfxCues",
+          "linkTypeRid": "ri.PresentationPlan.plan-has-sfx-cue.SfxCue",
           "objectTypeApiName": "SfxCue",
           "status": "ACTIVE"
         },
         {
           "apiName": "charterGates",
           "cardinality": "MANY",
-          "displayName": "Hibiki Charter Gate",
-          "linkTypeRid": "ri.PresentationPlan.plan-charter-gates.HibikiCharterGate",
+          "displayName": "charterGates",
+          "linkTypeRid": "ri.PresentationPlan.plan-evaluated-by-gate.HibikiCharterGate",
           "objectTypeApiName": "HibikiCharterGate",
           "status": "ACTIVE"
         }
@@ -2344,70 +1815,46 @@
         "aliases": [],
         "apiName": "PresentationPlan",
         "datasources": [],
-        "description": "Deterministic, charter-bounded R0 offline presentation plan derived from an OssekaiProposal (clarity + resonance, never compliance engineering).",
-        "displayName": "Presentation Plan",
+        "description": "A pure/offline build plan (R0) that structures the storyboard, narration script, and SFX cues for a given proposal.",
+        "displayName": "映像計画",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "presentationId",
+        "primaryKey": "entityId",
         "properties": {
-          "audience": {
+          "audienceMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Audience",
-            "rid": "ri.PresentationPlan.audience",
+            "displayName": "AudienceMode",
+            "rid": "ri.PresentationPlan.audienceMode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blobMime": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlobMime",
-            "rid": "ri.PresentationPlan.blobMime",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PresentationPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentScenePresent": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "ConsentScenePresent",
-            "rid": "ri.PresentationPlan.consentScenePresent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "depictsPerson": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DepictsPerson",
-            "rid": "ri.PresentationPlan.depictsPerson",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.PresentationPlan.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.PresentationPlan.createdAt",
             "status": {
               "type": "active"
             },
@@ -2426,12 +1873,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementOptimized": {
+          "entityId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EngagementOptimized",
-            "rid": "ri.PresentationPlan.engagementOptimized",
+            "displayName": "EntityId",
+            "rid": "ri.PresentationPlan.entityId",
             "status": {
               "type": "active"
             },
@@ -2450,84 +1897,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "externalGpuRender": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ExternalGpuRender",
-            "rid": "ri.PresentationPlan.externalGpuRender",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fakeUrgency": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "FakeUrgency",
-            "rid": "ri.PresentationPlan.fakeUrgency",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fullProposalNarration": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "FullProposalNarration",
-            "rid": "ri.PresentationPlan.fullProposalNarration",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "headline": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Headline",
-            "rid": "ri.PresentationPlan.headline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lang": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Lang",
-            "rid": "ri.PresentationPlan.lang",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "linkUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LinkUrl",
-            "rid": "ri.PresentationPlan.linkUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "manipulativeAudio": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ManipulativeAudio",
-            "rid": "ri.PresentationPlan.manipulativeAudio",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PresentationPlan.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2546,96 +1921,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "narrationScript": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NarrationScript",
-            "rid": "ri.PresentationPlan.narrationScript",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PresentationPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "narrator": {
+          "operationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Narrator",
-            "rid": "ri.PresentationPlan.narrator",
+            "displayName": "OperationStatus",
+            "rid": "ri.PresentationPlan.operationStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "presentationId": {
+          "proposalId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PresentationId",
-            "rid": "ri.PresentationPlan.presentationId",
+            "displayName": "ProposalId",
+            "rid": "ri.PresentationPlan.proposalId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "r0RenderGated": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "R0RenderGated",
-            "rid": "ri.PresentationPlan.r0RenderGated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sceneCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SceneCount",
-            "rid": "ri.PresentationPlan.sceneCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "serverHeldKey": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ServerHeldKey",
-            "rid": "ri.PresentationPlan.serverHeldKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceProposalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceProposalId",
-            "rid": "ri.PresentationPlan.sourceProposalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PresentationPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.PresentationPlan.status",
+            "displayName": "UpdatedAt",
+            "rid": "ri.PresentationPlan.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2653,54 +1992,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.PresentationPlan.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.PresentationPlan.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "voiceClone": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "VoiceClone",
-            "rid": "ri.PresentationPlan.voiceClone",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PresentationPlan",
         "status": "ACTIVE",
-        "titleProperty": "headline"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SfxCue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2709,11 +2012,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "presentationPlan",
+          "apiName": "parentPlan",
           "cardinality": "ONE",
-          "displayName": "Presentation Plan",
-          "foreignKeyPropertyApiName": "presentationId",
-          "linkTypeRid": "ri.PresentationPlan.plan-sfx-cues.SfxCue",
+          "displayName": "parentPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PresentationPlan.plan-has-sfx-cue.SfxCue",
           "objectTypeApiName": "PresentationPlan",
           "status": "ACTIVE"
         }
@@ -2722,58 +2025,58 @@
         "aliases": [],
         "apiName": "SfxCue",
         "datasources": [],
-        "description": "Loudness-normalized audio cue restricted to allowlisted purposes (scene-transition, emphasis, ambient-bed); manipulative audio is unrepresentable (H4/H8).",
-        "displayName": "SFX Cue",
+        "description": "An individual sound effect or BGM cue within a presentation plan, governed by ethical sound design constraints.",
+        "displayName": "効果音キュー",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cueId",
+        "primaryKey": "entityId",
         "properties": {
-          "allowlistedPurpose": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AllowlistedPurpose",
-            "rid": "ri.SfxCue.allowlistedPurpose",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "atScene": {
+          "assetRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AtScene",
-            "rid": "ri.SfxCue.atScene",
+            "displayName": "AssetRef",
+            "rid": "ri.SfxCue.assetRef",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cueId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CueId",
-            "rid": "ri.SfxCue.cueId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SfxCue.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunVerified": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DryRunVerified",
-            "rid": "ri.SfxCue.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.SfxCue.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cueType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CueType",
+            "rid": "ri.SfxCue.cueType",
             "status": {
               "type": "active"
             },
@@ -2792,6 +2095,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SfxCue.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2804,60 +2119,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loudnessLufs": {
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SfxCue.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SfxCue.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanId",
+            "rid": "ri.SfxCue.planId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SfxCue.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startMs": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "LoudnessLufs",
-            "rid": "ri.SfxCue.loudnessLufs",
+            "displayName": "StartMs",
+            "rid": "ri.SfxCue.startMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manipulativeAudio": {
+          "updatedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "ManipulativeAudio",
-            "rid": "ri.SfxCue.manipulativeAudio",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "presentationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PresentationId",
-            "rid": "ri.SfxCue.presentationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "purpose": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Purpose",
-            "rid": "ri.SfxCue.purpose",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.SfxCue.status",
+            "displayName": "UpdatedAt",
+            "rid": "ri.SfxCue.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2876,12 +2203,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedAt": {
+          "volumeDb": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.SfxCue.verifiedAt",
+            "displayName": "VolumeDb",
+            "rid": "ri.SfxCue.volumeDb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "weaponized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Weaponized",
+            "rid": "ri.SfxCue.weaponized",
             "status": {
               "type": "active"
             },
@@ -2891,14 +2230,14 @@
         },
         "rid": "ri.SfxCue",
         "status": "ACTIVE",
-        "titleProperty": "purpose"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "StoryboardScene": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HibikiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2907,11 +2246,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "presentationPlan",
+          "apiName": "parentPlan",
           "cardinality": "ONE",
-          "displayName": "Presentation Plan",
-          "foreignKeyPropertyApiName": "presentationId",
-          "linkTypeRid": "ri.PresentationPlan.plan-storyboard-scenes.StoryboardScene",
+          "displayName": "parentPlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PresentationPlan.plan-contains-scene.StoryboardScene",
           "objectTypeApiName": "PresentationPlan",
           "status": "ACTIVE"
         }
@@ -2920,22 +2259,46 @@
         "aliases": [],
         "apiName": "StoryboardScene",
         "datasources": [],
-        "description": "Deterministic storyboard scene (context -> finding -> stakes -> proposed -> consent); the final scene is always the consent/opt-out card.",
-        "displayName": "Storyboard Scene",
+        "description": "An individual scene within a presentation plan's storyboard, ordered sequentially with the final scene always being the consent/opt-out card.",
+        "displayName": "絵コンテ場面",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sceneId",
+        "primaryKey": "entityId",
         "properties": {
-          "dryRunVerified": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DryRunVerified",
-            "rid": "ri.StoryboardScene.dryRunVerified",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StoryboardScene.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.StoryboardScene.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationMs",
+            "rid": "ri.StoryboardScene.durationMs",
             "status": {
               "type": "active"
             },
@@ -2954,12 +2317,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.StoryboardScene.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.StoryboardScene.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.StoryboardScene.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2978,60 +2365,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinalScene": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsFinalScene",
-            "rid": "ri.StoryboardScene.isFinalScene",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "optOutLinkPresent": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "OptOutLinkPresent",
-            "rid": "ri.StoryboardScene.optOutLinkPresent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "presentationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PresentationId",
-            "rid": "ri.StoryboardScene.presentationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StoryboardScene.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "role": {
+          "planId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Role",
-            "rid": "ri.StoryboardScene.role",
+            "displayName": "PlanId",
+            "rid": "ri.StoryboardScene.planId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sceneId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SceneId",
-            "rid": "ri.StoryboardScene.sceneId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StoryboardScene.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -3050,36 +2413,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sceneOrder": {
+          "sequenceOrder": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SceneOrder",
-            "rid": "ri.StoryboardScene.sceneOrder",
+            "displayName": "SequenceOrder",
+            "rid": "ri.StoryboardScene.sequenceOrder",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.StoryboardScene.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "text": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Text",
-            "rid": "ri.StoryboardScene.text",
+            "displayName": "UpdatedAt",
+            "rid": "ri.StoryboardScene.updatedAt",
             "status": {
               "type": "active"
             },
@@ -3098,12 +2449,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verifiedAt": {
+          "visualDescription": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.StoryboardScene.verifiedAt",
+            "displayName": "VisualDescription",
+            "rid": "ri.StoryboardScene.visualDescription",
             "status": {
               "type": "active"
             },
@@ -3113,57 +2464,179 @@
         },
         "rid": "ri.StoryboardScene",
         "status": "ACTIVE",
-        "titleProperty": "sceneName"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hibikiOssekaiPresentationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hibikiOssekaiPresentationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hibiki-ossekai-presentation-to-repository-anchor.OssekaiProposal",
+          "objectTypeApiName": "OssekaiProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hibikiOssekaiPresentationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hibikiOssekaiPresentationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hibiki-ossekai-presentation-to-canonical-parent.OssekaiProposal",
+          "objectTypeApiName": "OssekaiProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "app-itonami-hibiki",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-hibiki (Hibiki 響): ossekai proposals, deterministic R0 presentation plans, storyboard scenes with mandatory final consent/opt-out card, bounded narration scripts, allowlisted SFX cues, H1-H8 charter gates, and gate receipts under ADR-2606241600, ADR-2608130100, and ADR-0093.",
-    "displayName": "Itonami Hibiki Ontology",
-    "rid": "ri.ontology.itonami.ontology.app-itonami-hibiki"
+    "apiName": "cloudItonamiAppItonamiHibiki",
+    "description": "Governed ontology for transforming ossekai proposals into narrated moving-image presentations with charter-gated clarity and resonance, ensuring consent visibility and ethical sound design.",
+    "displayName": "Hibiki 響 — Ossekai Proposal Presentation Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hibiki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "status": {
-      "apiName": "status",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.status",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

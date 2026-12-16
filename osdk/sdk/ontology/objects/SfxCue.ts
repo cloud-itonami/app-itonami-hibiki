@@ -17,49 +17,52 @@ import type {
 
 export namespace SfxCue {
   export type PropertyKeys =
-    | 'allowlistedPurpose'
-    | 'atScene'
-    | 'cueId'
-    | 'dryRunVerified'
+    | 'assetRef'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'cueType'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'loudnessLufs'
-    | 'manipulativeAudio'
-    | 'presentationId'
-    | 'purpose'
-    | 'status'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'planId'
+    | 'repositoryAnchorId'
+    | 'startMs'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt';
+    | 'volumeDb'
+    | 'weaponized';
 
   export interface Links {
-    readonly presentationPlan: $SingleLinkAccessor<PresentationPlan>;
+    readonly parentPlan: $SingleLinkAccessor<PresentationPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowlistedPurpose'
+     *   display name: 'AssetRef'
      */
-    readonly allowlistedPurpose: $PropType['boolean'] | undefined;
+    readonly assetRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AtScene'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly atScene: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CueId'
+     *   display name: 'CreatedAt'
      */
-    readonly cueId: $PropType['string'];
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CueType'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly cueType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +72,51 @@ export namespace SfxCue {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoudnessLufs'
+     *   display name: 'GovernanceStatus'
      */
-    readonly loudnessLufs: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManipulativeAudio'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manipulativeAudio: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PresentationId'
+     *   display name: 'PlanId'
      */
-    readonly presentationId: $PropType['string'] | undefined;
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Purpose'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly purpose: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'StartMs'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly startMs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +126,15 @@ export namespace SfxCue {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'VolumeDb'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly volumeDb: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Weaponized'
+     */
+    readonly weaponized: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,17 +156,17 @@ export interface SfxCue extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SfxCue';
-  primaryKeyApiName: 'cueId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SfxCue.ObjectSet;
     props: SfxCue.Props;
     linksType: SfxCue.Links;
     strictProps: SfxCue.StrictProps;
-    requiredProps: 'cueId';
+    requiredProps: 'entityId';
     apiName: 'SfxCue';
-    description: 'Loudness-normalized audio cue restricted to allowlisted purposes (scene-transition, emphasis, ambient-bed); manipulative audio is unrepresentable (H4/H8).';
-    displayName: 'SFX Cue';
+    description: 'An individual sound effect or BGM cue within a presentation plan, governed by ethical sound design constraints.';
+    displayName: '効果音キュー';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +174,42 @@ export interface SfxCue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      presentationPlan: $ObjectMetadata.Link<PresentationPlan, false>;
+      parentPlan: $ObjectMetadata.Link<PresentationPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cueId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllowlistedPurpose'
+       *   display name: 'AssetRef'
        */
-      allowlistedPurpose: $PropertyDef<'boolean', 'nullable', 'single'>;
+      assetRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AtScene'
+       *   display name: 'CanonicalTargetId'
        */
-      atScene: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CueId'
+       *   display name: 'CreatedAt'
        */
-      cueId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CueType'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      cueType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +219,51 @@ export interface SfxCue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoudnessLufs'
+       *   display name: 'GovernanceStatus'
        */
-      loudnessLufs: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManipulativeAudio'
+       *   display name: 'OntologyVerificationState'
        */
-      manipulativeAudio: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PresentationId'
+       *   display name: 'PlanId'
        */
-      presentationId: $PropertyDef<'string', 'nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Purpose'
+       *   display name: 'RepositoryAnchorId'
        */
-      purpose: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'StartMs'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      startMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,13 +273,19 @@ export interface SfxCue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'VolumeDb'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      volumeDb: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Weaponized'
+       */
+      weaponized: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SfxCue';
     status: 'ACTIVE';
-    titleProperty: 'purpose';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const SfxCue = {
   type: 'object',
   apiName: 'SfxCue',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cueId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SfxCue',

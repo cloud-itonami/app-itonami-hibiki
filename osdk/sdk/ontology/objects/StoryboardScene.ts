@@ -17,33 +17,46 @@ import type {
 
 export namespace StoryboardScene {
   export type PropertyKeys =
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'durationMs'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'governanceStatus'
     | 'isConsentCard'
-    | 'isFinalScene'
-    | 'optOutLinkPresent'
-    | 'presentationId'
-    | 'role'
-    | 'sceneId'
+    | 'ontologyVerificationState'
+    | 'planId'
+    | 'repositoryAnchorId'
     | 'sceneName'
-    | 'sceneOrder'
-    | 'status'
-    | 'text'
+    | 'sequenceOrder'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt';
+    | 'visualDescription';
 
   export interface Links {
-    readonly presentationPlan: $SingleLinkAccessor<PresentationPlan>;
+    readonly parentPlan: $SingleLinkAccessor<PresentationPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationMs'
+     */
+    readonly durationMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +66,21 @@ export namespace StoryboardScene {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,33 +90,21 @@ export namespace StoryboardScene {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalScene'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinalScene: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OptOutLinkPresent'
+     *   display name: 'PlanId'
      */
-    readonly optOutLinkPresent: $PropType['boolean'] | undefined;
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PresentationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly presentationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Role'
-     */
-    readonly role: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SceneId'
-     */
-    readonly sceneId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,21 +114,15 @@ export namespace StoryboardScene {
     /**
      *   property status: active
      *
-     *   display name: 'SceneOrder'
+     *   display name: 'SequenceOrder'
      */
-    readonly sceneOrder: $PropType['integer'] | undefined;
+    readonly sequenceOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Text'
-     */
-    readonly text: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -125,9 +132,9 @@ export namespace StoryboardScene {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'VisualDescription'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly visualDescription: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -149,17 +156,17 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StoryboardScene';
-  primaryKeyApiName: 'sceneId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StoryboardScene.ObjectSet;
     props: StoryboardScene.Props;
     linksType: StoryboardScene.Links;
     strictProps: StoryboardScene.StrictProps;
-    requiredProps: 'sceneId';
+    requiredProps: 'entityId';
     apiName: 'StoryboardScene';
-    description: 'Deterministic storyboard scene (context -> finding -> stakes -> proposed -> consent); the final scene is always the consent/opt-out card.';
-    displayName: 'Storyboard Scene';
+    description: "An individual scene within a presentation plan's storyboard, ordered sequentially with the final scene always being the consent/opt-out card.";
+    displayName: '絵コンテ場面';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -167,24 +174,36 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HibikiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      presentationPlan: $ObjectMetadata.Link<PresentationPlan, false>;
+      parentPlan: $ObjectMetadata.Link<PresentationPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sceneId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationMs'
+       */
+      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +213,21 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,33 +237,21 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalScene'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinalScene: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OptOutLinkPresent'
+       *   display name: 'PlanId'
        */
-      optOutLinkPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PresentationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      presentationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Role'
-       */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SceneId'
-       */
-      sceneId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,21 +261,15 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SceneOrder'
+       *   display name: 'SequenceOrder'
        */
-      sceneOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Text'
-       */
-      text: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,13 +279,13 @@ export interface StoryboardScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'VisualDescription'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      visualDescription: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.StoryboardScene';
     status: 'ACTIVE';
-    titleProperty: 'sceneName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +295,7 @@ export const StoryboardScene = {
   type: 'object',
   apiName: 'StoryboardScene',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sceneId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StoryboardScene',

@@ -11,35 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compilePresentationPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    audience: {
-      displayName: 'Audience';
+    audienceMode: {
+      displayName: 'AudienceMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    blobMime: {
-      displayName: 'BlobMime';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    consentScenePresent: {
-      displayName: 'ConsentScenePresent';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    depictsPerson: {
-      displayName: 'DepictsPerson';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,11 +35,11 @@ export namespace compilePresentationPlan {
       nullable: false;
       type: 'boolean';
     };
-    engagementOptimized: {
-      displayName: 'EngagementOptimized';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,47 +47,11 @@ export namespace compilePresentationPlan {
       nullable: false;
       type: 'string';
     };
-    externalGpuRender: {
-      displayName: 'ExternalGpuRender';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    fakeUrgency: {
-      displayName: 'FakeUrgency';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    fullProposalNarration: {
-      displayName: 'FullProposalNarration';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    headline: {
-      displayName: 'Headline';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    lang: {
-      displayName: 'Lang';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    linkUrl: {
-      displayName: 'LinkUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    manipulativeAudio: {
-      displayName: 'ManipulativeAudio';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     musicBed: {
       displayName: 'MusicBed';
@@ -107,53 +59,35 @@ export namespace compilePresentationPlan {
       nullable: false;
       type: 'string';
     };
-    narrationScript: {
-      displayName: 'NarrationScript';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationStatus: {
+      displayName: 'OperationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    proposalId: {
+      displayName: 'ProposalId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    narrator: {
-      displayName: 'Narrator';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    presentationId: {
-      displayName: 'PresentationId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    r0RenderGated: {
-      displayName: 'R0RenderGated';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    sceneCount: {
-      displayName: 'SceneCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    serverHeldKey: {
-      displayName: 'ServerHeldKey';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    sourceProposalId: {
-      displayName: 'SourceProposalId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -161,91 +95,45 @@ export namespace compilePresentationPlan {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    voiceClone: {
-      displayName: 'VoiceClone';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.
+   * Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.
    */
   export interface Params {
-    readonly audience: ActionParam.PrimitiveType<'string'>;
+    readonly audienceMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly blobMime: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consentScenePresent: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly depictsPerson: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly engagementOptimized: ActionParam.PrimitiveType<'boolean'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly externalGpuRender: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly fakeUrgency: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly fullProposalNarration: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly headline: ActionParam.PrimitiveType<'string'>;
-
-    readonly lang: ActionParam.PrimitiveType<'string'>;
-
-    readonly linkUrl: ActionParam.PrimitiveType<'string'>;
-
-    readonly manipulativeAudio: ActionParam.PrimitiveType<'boolean'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly musicBed: ActionParam.PrimitiveType<'string'>;
 
-    readonly narrationScript: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly narrator: ActionParam.PrimitiveType<'string'>;
+    readonly operationStatus?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly presentationId: ActionParam.PrimitiveType<'string'>;
+    readonly proposalId: ActionParam.PrimitiveType<'string'>;
 
-    readonly r0RenderGated: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sceneCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly serverHeldKey: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly sourceProposalId: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verdict: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly voiceClone: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.
+     * Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compilePresentationPlan.Params,
@@ -260,41 +148,32 @@ export namespace compilePresentationPlan {
 }
 
 /**
- * Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.
- * @param {ActionParam.PrimitiveType<"string">} audience
- * @param {ActionParam.PrimitiveType<"string">} blobMime
- * @param {ActionParam.PrimitiveType<"boolean">} consentScenePresent
- * @param {ActionParam.PrimitiveType<"boolean">} depictsPerson
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} audienceMode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} engagementOptimized
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} externalGpuRender
- * @param {ActionParam.PrimitiveType<"boolean">} fakeUrgency
- * @param {ActionParam.PrimitiveType<"boolean">} fullProposalNarration
- * @param {ActionParam.PrimitiveType<"string">} headline
- * @param {ActionParam.PrimitiveType<"string">} lang
- * @param {ActionParam.PrimitiveType<"string">} linkUrl
- * @param {ActionParam.PrimitiveType<"boolean">} manipulativeAudio
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} musicBed
- * @param {ActionParam.PrimitiveType<"string">} narrationScript
- * @param {ActionParam.PrimitiveType<"string">} narrator
- * @param {ActionParam.PrimitiveType<"string">} presentationId
- * @param {ActionParam.PrimitiveType<"boolean">} r0RenderGated
- * @param {ActionParam.PrimitiveType<"integer">} sceneCount
- * @param {ActionParam.PrimitiveType<"boolean">} serverHeldKey
- * @param {ActionParam.PrimitiveType<"string">} sourceProposalId
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [operationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} proposalId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} verdict
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
- * @param {ActionParam.PrimitiveType<"boolean">} voiceClone
  */
 export interface compilePresentationPlan extends ActionDefinition<compilePresentationPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compilePresentationPlan';
-    description: 'Compile a deterministic, charter-bounded R0 PresentationPlan from an OssekaiProposal while enforcing H1-H8 fail-closed.';
-    displayName: 'CompilePresentationPlan';
+    description: 'Compiles storyboard scenes, narration script, and SFX cues into a validated presentation plan artifact.';
+    displayName: '映像計画コンパイル';
     modifiedEntities: {
       PresentationPlan: {
         created: true;

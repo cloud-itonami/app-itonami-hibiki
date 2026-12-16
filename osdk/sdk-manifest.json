@@ -1,39 +1,42 @@
 {
-  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-hibiki",
-  "ontologyApiName": "app-itonami-hibiki",
-  "ontologySha256": "e4a304e4dac363bbc6fb6579eac6be8e768baf24034ee16695450e77079313c4",
-  "ontologyMetadataSha256": "41154eeefa01f25b0761ab6e14258ad9546e8156a591c0fa41a74d35ea38c790",
-  "sdkTreeSha256": "4f72e7c4bfa4334ca0c054f9bfb0ce8405446cac954f741a60bca11e46cbde32",
-  "sdkSha256": "6996ff2193b98ac42952a6930a13b5151cd174a977d46affb32261557a4778e6",
-  "fileCount": 19,
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hibiki-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHibiki",
+  "ontologySha256": "2d475034939ad10af82c0376916796b8bd6cf57fd4979df0444b5a780f7ea01e",
+  "ontologyMetadataSha256": "f73a6a75afc3ebb3a7f50035894d93e1aef4637f75691c79bcb97ff37675b68e",
+  "sdkTreeSha256": "b0b1ce7303103da7b0708ea2a03e7fc61b9d445594dbba8ac14bd5c36f3f5fd7",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "581d86277e0fc853d73890a807dd38043d77f67a9291610dc0a94b19ffb5da2b"
+      "sha256": "101c0d03bb8ee30e796f6b6aeda9819f96a1f03ec8f45a84cc4a387d6b8a0754"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "28a31cadc86423d4a0f62c833da6ec0b569951c7e574395ced07a6c1879a3ade"
+      "sha256": "c1776eaec502816a4f00b5aa45f52ee6bacef674a046eadfec284c77fb68bab8"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "e7d2944d59a97bcbb648480ebed67f1bb936cea8805f8298d9545d741fbe4ac1"
+      "sha256": "6c64a5d6e3660cf66f44be615b9bbe3be163fa434db9d7c8cc4a7d4b2f86ca42"
     },
     {
       "path": "sdk/ontology/actions/approveConsentCard.ts",
-      "sha256": "cd7183a7915f5310679248977c38c242e575c4aa65ce1773a5f757da213878de"
+      "sha256": "20f94ea4d261eb9c4bbebdc825bceedc48b45428bc5599108d95478fb70b0b44"
     },
     {
       "path": "sdk/ontology/actions/compilePresentationPlan.ts",
-      "sha256": "4d0b9b50b3da059e888781ec7f150f77f8e4a6c8e46b88cd55b32d0ea7c94795"
+      "sha256": "ae64642b2e0f8fcf6692d338264b9088ec39438f23f06574f5c1566a789c9af6"
     },
     {
       "path": "sdk/ontology/actions/evaluateHibikiCharterGates.ts",
-      "sha256": "3aac6475bed04361db576b0232d4c4e9b0c1ce6c69573b8211079e6d0d92f74f"
+      "sha256": "3a11be2078721d5f77675ed5e7b6365823e80ba9630e75589806bbe2aa9f1078"
     },
     {
       "path": "sdk/ontology/actions/recordHibikiGateReceipt.ts",
-      "sha256": "d4d215930a4ac561813772150ec4f37ab7308ac76844932b25504fb8013ede17"
+      "sha256": "0062fb32ae483d2382ba83e203aad3e3e0876328576f465d8b40584a679bc0fe"
+    },
+    {
+      "path": "sdk/ontology/actions/validateOnlyAdmission.ts",
+      "sha256": "e846b5cbcca39c9217ec831f7c8561cd0c6b51995b7cb3d2eb2632e0108ff26a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -41,43 +44,47 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "b6a9a2fab372b76c6db0225eb8b32efba109c2fdc0215c5883611c7a2fca58be"
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
     },
     {
-      "path": "sdk/ontology/interfaces/HibikiGovernedArtifact.ts",
-      "sha256": "3e0ed78325ec013de46f481d003f963081dc7268ac4ed61a1fbde1292a380647"
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "e71a05b5b63ab109d4a4f8b809267aeee843f44d708831d0af56e6c5b13516c7"
+      "sha256": "9f45e2cab595d9eff07da66aa78c89b7ec8c1c487f3ac328f8c9b3e85c85b2d9"
     },
     {
       "path": "sdk/ontology/objects/HibikiCharterGate.ts",
-      "sha256": "c926415bec9f4853446066702a25e5b684885251fc9d113b48290407067f286c"
-    },
-    {
-      "path": "sdk/ontology/objects/HibikiGateReceipt.ts",
-      "sha256": "bffb8fc692463de23210abbb6506aa7a7d8eb82c78f29c29d7d11c674dbfdcf3"
+      "sha256": "3ab0c0525e9bf5cf6a9812870097af0c3752be27c3657e17259bfd04d2f501ac"
     },
     {
       "path": "sdk/ontology/objects/NarrationScript.ts",
-      "sha256": "fd6b8669312d79f952ea20e05ae4886ed4889f3931501ae63adb0748824a5b85"
+      "sha256": "3de498fa2d2f11c26240dbac6d24e8eda9139a68907272bc2be3ef6874b091c4"
     },
     {
       "path": "sdk/ontology/objects/OssekaiProposal.ts",
-      "sha256": "0e4aa44ef96c50a1c4392e60bc06e4a11117b2f15fa1eb96e0160b0fee3cc667"
+      "sha256": "f7cb9b00c311dcdf2d1b9c9dc0f7fed1dd2398777591bcc233352a741eafa49e"
     },
     {
       "path": "sdk/ontology/objects/PresentationPlan.ts",
-      "sha256": "d16d1f86b228103908fecaada80dff51c128b579c22ffdc0a5c707c3169dd8c9"
+      "sha256": "9afcf147208369e30cdbbee75e24d890532699ec452a3b974615488ac335756e"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "1a3087a280bf2be0805cf465ddfb984c6b49dfdcf60d3621d690770b0bcbf4af"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "396c1d4ff473f1712d2b996889317ed38932c47b722ce9ed1228e3b01aac37a7"
     },
     {
       "path": "sdk/ontology/objects/SfxCue.ts",
-      "sha256": "9b7f0b7a5d93538087799539cdc7e91ebcdaefddf2f11e0cf739a0c4e029ee21"
+      "sha256": "c23c6944c8eb25d68ab99c6401a13ae04a46968bfd6bf98fa802c446ccf266a6"
     },
     {
       "path": "sdk/ontology/objects/StoryboardScene.ts",
-      "sha256": "a36e931178fbdd99ca5ed6150431eb5558a52b0cd66c2a93ecb3d4361dcdcc5d"
+      "sha256": "4dfe25cd073b10f928b555ec5ce826b0d232b727afbb3f1edcb83af344f57804"
     },
     {
       "path": "sdk/ontology/queries.ts",
